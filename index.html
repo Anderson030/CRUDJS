@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Panel de Bienestar</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Script de protección y logout -->
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    /* Redirección si no está logueado */
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) location.href = 'login.html';
+
+    /* Asigna el handler de cierre */
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('btn-logout');
+      btn.addEventListener('click', async () => {
+        await supabase.auth.signOut();
+        location.href = 'login.html';
+      });
+    });
+  </script>
+
+  <!-- CRUD y carga de registros -->
+  <script type="module" src="js/registros.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1>Mis Actividades</h1>
+    <button id="btn-logout">Cerrar sesión</button>
+  </header>
+
+  <!-- Nuevo registro -->
+  <form id="form-nuevo" class="card">
+    <input  type="date"   name="fecha"      required>
+    <select name="actividad"                required></select>
+    <input  type="number" name="duracion"   placeholder="Minutos"      required>
+    <input  type="text"   name="descripcion" placeholder="Descripción">
+    <button>Guardar</button>
+  </form>
+
+  <!-- Tabla -->
+  <table id="tabla-registros">
+    <thead>
+      <tr>
+        <th>Fecha</th><th>Actividad</th><th>Categoría</th>
+        <th>Min</th><th>Descripción</th><th></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Ingresar · Bienestar</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* …tus estilos inline… */
+  </style>
+
+  <!-- ⬇️  un único import, con defer -->
+  <script type="module" src="js/auth.js" defer></script>
+</head>
+
+<body>
+  <div class="card">
+    <h2 style="text-align:center;">Bienvenido</h2>
+
+    <div class="tabs">
+      <button id="tab-login"  class="active">Entrar</button>
+      <button id="tab-signup">Registrarse</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="form-login"  class="active">
+      <input type="email"    name="email"    placeholder="Correo"      required>
+      <input type="password" name="password" placeholder="Contraseña" required>
+      <button type="submit">Ingresar</button>
+      <small id="error-login"></small>
+    </form>
+
+    <!-- SIGNUP -->
+    <form id="form-signup">
+      <input type="text"     name="nombre"   placeholder="Nombre"     required>
+      <input type="email"    name="email"    placeholder="Correo"     required>
+      <input type="password" name="password" placeholder="Contraseña" required>
+      <button type="submit">Crear cuenta</button>
+      <small id="error-signup"></small>
+    </form>
+  </div>
+</body>
+</html>
